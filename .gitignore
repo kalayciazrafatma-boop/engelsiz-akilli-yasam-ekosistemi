@@ -13,3 +13,6 @@ raw_media/
 *.sqlite3
 .vscode/
 .idea/
+node_modules/
+dist/
+.env
