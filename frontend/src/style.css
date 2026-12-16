@@ -5,20 +5,20 @@
 .yuva-chat-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
 .yuva-chat-heading h2 { margin:7px 0 6px; }
 .yuva-chat-heading p { margin:0; color:var(--muted, #68756d); line-height:1.6; max-width:680px; }
-.yuva-chat-mark { display:grid; place-items:center; width:54px; height:54px; flex:0 0 54px; border-radius:50%; background:#edf3ec; color:#477653; font-size:28px; }
+.yuva-chat-mark { display:grid; place-items:center; width:54px; height:54px; flex:0 0 54px; border-radius:50%; background:#E9E2D3; color:#465642; font-size:28px; }
 .yuva-chat-quick-actions { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 16px; }
-.yuva-quick-action { border:1px solid #d9e3d8; background:#f8faf7; color:#365b3e; border-radius:999px; padding:10px 15px; font:inherit; cursor:pointer; }
-.yuva-quick-action:hover, .yuva-quick-action:focus-visible { background:#eaf2e9; outline:2px solid #638b69; outline-offset:2px; }
-.yuva-chat-messages { display:flex; flex-direction:column; gap:12px; max-height:440px; overflow:auto; padding:16px; border:1px solid #e5eae3; border-radius:16px; background:#fbfcfa; }
+.yuva-quick-action { border:1px solid #D8D6C9; background:#FAF5EC; color:#465642; border-radius:999px; padding:10px 15px; font:inherit; cursor:pointer; }
+.yuva-quick-action:hover, .yuva-quick-action:focus-visible { background:#eaf2e9; outline:2px solid #8B9871; outline-offset:2px; }
+.yuva-chat-messages { display:flex; flex-direction:column; gap:12px; max-height:440px; overflow:auto; padding:16px; border:1px solid #D8D6C9; border-radius:16px; background:#FFFFFF; }
 .yuva-chat-message { max-width:min(82%, 620px); padding:12px 15px; border-radius:15px; line-height:1.55; }
-.yuva-chat-message strong { display:block; margin-bottom:4px; font-size:.82rem; color:#477653; }
+.yuva-chat-message strong { display:block; margin-bottom:4px; font-size:.82rem; color:#465642; }
 .yuva-chat-message p { margin:0; white-space:pre-wrap; }
-.yuva-chat-message.assistant { align-self:flex-start; background:#edf3ec; color:#293c2e; border-bottom-left-radius:4px; }
-.yuva-chat-message.user { align-self:flex-end; background:#e5ece7; color:#26382c; border-bottom-right-radius:4px; }
+.yuva-chat-message.assistant { align-self:flex-start; background:#E9E2D3; color:#303A31; border-bottom-left-radius:4px; }
+.yuva-chat-message.user { align-self:flex-end; background:#E9E2D3; color:#303A31; border-bottom-right-radius:4px; }
 .yuva-chat-form { display:flex; gap:9px; margin-top:14px; }
-.yuva-chat-form input { min-width:0; flex:1; border:1px solid #d7e0d6; border-radius:12px; padding:13px 15px; font:inherit; background:white; color:#26382c; }
-.yuva-chat-form input:focus-visible { outline:2px solid #638b69; outline-offset:2px; }
-.yuva-mic-button { width:48px; min-width:48px; border:1px solid #d7e0d6; border-radius:12px; background:#f0f5ef; font-size:20px; cursor:pointer; }
+.yuva-chat-form input { min-width:0; flex:1; border:1px solid #D8D6C9; border-radius:12px; padding:13px 15px; font:inherit; background:white; color:#303A31; }
+.yuva-chat-form input:focus-visible { outline:2px solid #8B9871; outline-offset:2px; }
+.yuva-mic-button { width:48px; min-width:48px; border:1px solid #D8D6C9; border-radius:12px; background:#f0f5ef; font-size:20px; cursor:pointer; }
 .yuva-mic-button:disabled { opacity:.55; cursor:wait; }
 .yuva-chat-tools { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:10px; }
 .yuva-chat-tools .assistant-voice-status { margin:0; }
@@ -36,21 +36,21 @@
 
 :root {
   font-family: "DM Sans", sans-serif;
-  color: #293b31;
-  background: #f7f5ef;
+  color: #303A31;
+  background: #FAF5EC;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 
-  --cream: #f7f5ef;
-  --white: #fffefa;
-  --forest: #294638;
-  --sage: #dce6d9;
-  --sage-dark: #627c67;
-  --beige: #eee8dc;
-  --text: #293b31;
-  --muted: #899188;
-  --line: #e9e7df;
+  --cream: #FAF5EC;
+  --white: #FFFFFF;
+  --forest: #465642;
+  --sage: #E9E2D3;
+  --sage-dark: #8B9871;
+  --beige: #E9E2D3;
+  --text: #303A31;
+  --muted: #85877D;
+  --line: #D8D6C9;
   --radius: 18px;
 }
 
@@ -76,7 +76,7 @@ button:focus-visible,
 a:focus-visible,
 select:focus-visible,
 input:focus-visible {
-  outline: 3px solid #91a98e;
+  outline: 3px solid #8B9871;
   outline-offset: 3px;
 }
 
@@ -88,7 +88,7 @@ input:focus-visible {
   position: fixed;
   inset: 0 auto 0 0;
   width: 250px;
-  background: #fffefa;
+  background: #FFFFFF;
   border-right: 1px solid var(--line);
   padding: 35px 22px 24px;
   display: flex;
@@ -121,7 +121,7 @@ input:focus-visible {
 }
 
 .brand-dot {
-  color: #a5b99e;
+  color: #A6A497;
 }
 
 .brand small {
@@ -158,7 +158,7 @@ input:focus-visible {
 
 .nav-heading {
   font-size: 10px;
-  color: #a0a69c;
+  color: #A6A497;
   letter-spacing: 1.7px;
   font-weight: 700;
   margin-bottom: 13px;
@@ -178,7 +178,7 @@ input:focus-visible {
   padding: 13px 14px;
   border: none;
   border-radius: 11px;
-  color: #778078;
+  color: #85877D;
   background: transparent;
   text-align: left;
   font-size: 13px;
@@ -192,7 +192,7 @@ input:focus-visible {
 }
 
 .nav-item.active {
-  background: #e8eee5;
+  background: #E9E2D3;
   color: var(--forest);
   font-weight: 700;
 }
@@ -230,7 +230,7 @@ input:focus-visible {
   margin-top: 24px;
   font-size: 9px;
   letter-spacing: 1px;
-  color: #a4aaa2;
+  color: #A6A497;
 }
 
 .main-area {
@@ -265,8 +265,8 @@ input:focus-visible {
 
 .demo-label {
   display: inline-block;
-  background: #f0ede4;
-  color: #827a62;
+  background: #F3EDE2;
+  color: #766B4D;
   border-radius: 30px;
   padding: 7px 11px;
   font-size: 9px;
@@ -295,7 +295,7 @@ input:focus-visible {
 .welcome-section {
   min-height: 255px;
   border-radius: 22px;
-  background: #e8eee5;
+  background: #E9E2D3;
   padding: 38px 42px;
   display: flex;
   justify-content: space-between;
@@ -316,7 +316,7 @@ input:focus-visible {
 
 .welcome-section p,
 .page-intro p {
-  color: #77847a;
+  color: #85877D;
   max-width: 430px;
   font-size: 13px;
   line-height: 1.8;
@@ -335,7 +335,7 @@ input:focus-visible {
   position: absolute;
   width: 165px;
   height: 165px;
-  background: #d2dfce;
+  background: #C5C6A8;
   border-radius: 48% 52% 62% 38% / 43% 42% 58% 57%;
   transform: rotate(-20deg);
 }
@@ -348,11 +348,11 @@ input:focus-visible {
 }
 
 .family-welcome {
-  background: #eee8dc;
+  background: #E9E2D3;
 }
 
 .family-welcome .art-circle {
-  background: #e0d6c5;
+  background: #D8D0BE;
 }
 
 .overview-grid {
@@ -372,12 +372,12 @@ input:focus-visible {
 }
 
 .security-card {
-  background: #fffefa;
+  background: #FFFFFF;
   border: 1px solid var(--line);
 }
 
 .assistant-card {
-  background: #eee8dc;
+  background: #E9E2D3;
 }
 
 .card-top {
@@ -390,7 +390,7 @@ input:focus-visible {
   width: 35px;
   height: 35px;
   border-radius: 11px;
-  background: #e7eee3;
+  background: #E9E2D3;
   color: var(--forest);
   display: grid;
   place-items: center;
@@ -420,7 +420,7 @@ input:focus-visible {
 
 .feature-card p,
 .help-panel p {
-  color: #818980;
+  color: #85877D;
   font-size: 12px;
   line-height: 1.7;
 }
@@ -497,7 +497,7 @@ input:focus-visible {
   width: 25px;
   height: 25px;
   flex-shrink: 0;
-  border: 1px solid #cbd5c8;
+  border: 1px solid #C5C6A8;
   border-radius: 8px;
   background: white;
   color: var(--forest);
@@ -534,13 +534,13 @@ input:focus-visible {
 
 .reminder-row time,
 .event-row time {
-  color: #899188;
+  color: #85877D;
   font-size: 11px;
   white-space: nowrap;
 }
 
 .help-panel {
-  background: #f2efe7;
+  background: #F3EDE2;
 }
 
 .help-symbol {
@@ -550,7 +550,7 @@ input:focus-visible {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #e1e8dc;
+  background: #E9E2D3;
   color: var(--forest);
   font-size: 25px;
 }
@@ -572,7 +572,7 @@ input:focus-visible {
 }
 
 .primary-button:hover {
-  background: #3e624c;
+  background: #596B4C;
 }
 
 .small-note {
@@ -603,29 +603,29 @@ input:focus-visible {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: #e8eee5;
+  background: #E9E2D3;
   color: var(--forest);
   font-size: 20px;
 }
 
 .event-icon.info {
-  background: #f0ede4;
-  color: #89764d;
+  background: #F3EDE2;
+  color: #766B4D;
 }
 
 .status-pill,
 .device-status {
   border-radius: 30px;
   padding: 6px 10px;
-  background: #e8eee5;
-  color: #4e7055;
+  background: #E9E2D3;
+  color: #596B4C;
   font-size: 10px;
   white-space: nowrap;
 }
 
 .status-pill.info {
-  background: #f0ede4;
-  color: #89764d;
+  background: #F3EDE2;
+  color: #766B4D;
 }
 
 .metric-card {
@@ -695,62 +695,16 @@ input:focus-visible {
   justify-content: space-between;
   gap: 12px;
   border-top: 1px solid var(--line);
-  color: #9a9f96;
+  color: #85877D;
   font-size: 10px;
 }
 
 
 /* Büyük yazı görünümü: uygulamadaki tüm metinleri büyütür */
-body.large-text :is(
-  .brand,
-  .eyebrow,
-  .role-switch select,
-  .nav-heading,
-  .nav-item,
-  .sidebar-message p,
-  .sidebar-version,
-  .topbar-title,
-  .demo-label,
-  .welcome-section h1,
-  .welcome-section p,
-  .feature-card h2,
-  .feature-card p,
-  .mini-label,
-  .card-link,
-  .panel h2,
-  .text-button,
-  .reminder-info strong,
-  .reminder-info span,
-  .reminder-row time,
-  .event-info strong,
-  .event-info span,
-  .event-row time,
-  .help-panel h2,
-  .help-panel p,
-  .primary-button,
-  .small-note,
-  .page-intro h1,
-  .page-intro p,
-  .status-pill,
-  .device-status,
-  .metric-value,
-  .metric-caption,
-  .setting-row strong,
-  .setting-row small,
-  .footer
-) {
-  font-size: 1.10em !important;
-}
-
 /* Marka alt yazısının orantılı büyümesi */
-body.large-text .brand small {
-  font-size: 10px;
-}
-
-
 .high-contrast {
   --muted: #525d53;
-  --line: #aaa99e;
+  --line: #D8D6C9;
 }
 
 .high-contrast .welcome-section,
@@ -849,10 +803,10 @@ body.large-text .brand small {
 .yuva-modal {
   width: min(100%, 460px);
   padding: 30px;
-  border: 1px solid #e9e7df;
+  border: 1px solid #D8D6C9;
   border-radius: 22px;
-  background: #fffefa;
-  color: #293b31;
+  background: #FFFFFF;
+  color: #303A31;
   box-shadow: 0 24px 70px rgba(35, 48, 39, 0.2);
   animation: yuva-modal-in 0.2s ease-out;
 }
@@ -870,8 +824,8 @@ body.large-text .brand small {
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: #e8eee5;
-  color: #294638;
+  background: #E9E2D3;
+  color: #465642;
   font-size: 22px;
 }
 
@@ -880,8 +834,8 @@ body.large-text .brand small {
   height: 36px;
   border: 0;
   border-radius: 50%;
-  background: #f7f5ef;
-  color: #627c67;
+  background: #FAF5EC;
+  color: #8B9871;
   font-size: 25px;
   line-height: 1;
   cursor: pointer;
@@ -889,13 +843,13 @@ body.large-text .brand small {
 
 .yuva-modal h2 {
   margin: 0;
-  color: #294638;
+  color: #465642;
   font: 500 27px "Playfair Display", serif;
 }
 
 .yuva-modal-description {
   margin: 9px 0 24px;
-  color: #77847a;
+  color: #85877D;
   font-size: 14px;
   line-height: 1.65;
 }
@@ -908,7 +862,7 @@ body.large-text .brand small {
 
 .yuva-modal-form label {
   margin-top: 5px;
-  color: #42594a;
+  color: #465642;
   font-size: 13px;
   font-weight: 700;
 }
@@ -917,17 +871,17 @@ body.large-text .brand small {
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border: 1px solid #dfe5dc;
+  border: 1px solid #D8D6C9;
   border-radius: 11px;
   outline: none;
-  background: #f7f5ef;
-  color: #293b31;
+  background: #FAF5EC;
+  color: #303A31;
   font: inherit;
   font-size: 14px;
 }
 
 .yuva-modal-form input:focus {
-  border-color: #78947b;
+  border-color: #8B9871;
   box-shadow: 0 0 0 3px rgba(120, 148, 123, 0.16);
 }
 
@@ -951,24 +905,24 @@ body.large-text .brand small {
 }
 
 .yuva-button-primary {
-  border: 1px solid #294638;
-  background: #294638;
-  color: #fffefa;
+  border: 1px solid #465642;
+  background: #465642;
+  color: #FFFFFF;
 }
 
 .yuva-button-primary:hover {
-  background: #3e624c;
+  background: #596B4C;
   transform: translateY(-1px);
 }
 
 .yuva-button-secondary {
   border: 1px solid #e3e5dc;
-  background: #f7f5ef;
-  color: #526657;
+  background: #FAF5EC;
+  color: #596B4C;
 }
 
 .yuva-button-secondary:hover {
-  background: #eee8dc;
+  background: #E9E2D3;
 }
 
 @keyframes yuva-fade-in {
@@ -1002,18 +956,17 @@ body.large-text .brand small {
 
 /* Ana ekran: güvenlik ve sensör durumları */
 .sensor-panel { margin-top: 22px; }
-.sensor-intro { margin: -7px 0 18px; color: #77847a; font-size: 12px; line-height: 1.7; }
+.sensor-intro { margin: -7px 0 18px; color: #85877D; font-size: 12px; line-height: 1.7; }
 .sensor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.sensor-card { min-width: 0; display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: #fffefa; }
-.sensor-card-icon { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: #e8eee5; color: var(--forest); font-size: 20px; }
+.sensor-card { min-width: 0; display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; }
+.sensor-card-icon { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: #E9E2D3; color: var(--forest); font-size: 20px; }
 .sensor-card > div { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 5px; }
 .sensor-card strong { color: var(--text); font-size: 12px; }
 .sensor-card > div span { color: var(--muted); font-size: 11px; line-height: 1.4; }
-.sensor-state { flex-shrink: 0; padding: 6px 9px; border-radius: 20px; background: #f0ede4; color: #82734e; font-size: 10px; font-weight: 700; }
+.sensor-state { flex-shrink: 0; padding: 6px 9px; border-radius: 20px; background: #F3EDE2; color: #82734e; font-size: 10px; font-weight: 700; }
 .sensor-link { margin-top: 16px; padding: 4px 0; }
 .recent-events-panel { margin-top: 22px; }
 .recent-events-panel > .demo-label { margin-bottom: 8px; }
-body.large-text .sensor-intro, body.large-text .sensor-card strong, body.large-text .sensor-card > div span, body.large-text .sensor-state { font-size: 1.1em !important; }
 .high-contrast .sensor-card { border: 2px solid var(--forest); }
 @media (max-width: 650px) {
   .sensor-grid { grid-template-columns: 1fr; }
@@ -1037,11 +990,11 @@ body.large-text .sensor-intro, body.large-text .sensor-card strong, body.large-t
 .family-alert-item { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); }
 .family-alert-item:first-child { border-top: 0; }
 .family-alert-icon { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 12px; font-size: 19px; }
-.alert-neutral { background: #e8eee5; color: var(--forest); }
+.alert-neutral { background: #E9E2D3; color: var(--forest); }
 .family-alert-item > div { flex: 1; min-width: 0; }
 .family-alert-item strong { color: var(--text); font-size: 13px; }
 .family-alert-item p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
-.family-alert-tag { padding: 6px 9px; border-radius: 20px; background: #f0ede4; color: #827a62; font-size: 10px; white-space: nowrap; }
+.family-alert-tag { padding: 6px 9px; border-radius: 20px; background: #F3EDE2; color: #766B4D; font-size: 10px; white-space: nowrap; }
 .events-note { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .event-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
 .event-filter { padding: 8px 13px; border: 1px solid var(--line); border-radius: 20px; background: transparent; color: var(--muted); font-size: 11px; }
@@ -1050,7 +1003,6 @@ body.large-text .sensor-intro, body.large-text .sensor-card strong, body.large-t
 .filter-empty { padding: 18px 0; color: var(--muted); font-size: 12px; }
 body.large-text .family-status-strip, body.large-text .family-alert-item strong,
 body.large-text .family-alert-item p, body.large-text .family-alert-tag,
-body.large-text .events-note, body.large-text .event-filter { font-size: 1.1em !important; }
 @media (max-width: 700px) {
   .family-status-strip { align-items: flex-start; flex-direction: column; }
   .family-metrics { grid-template-columns: 1fr; }
@@ -1060,23 +1012,22 @@ body.large-text .events-note, body.large-text .event-filter { font-size: 1.1em !
 
 
 /* YUVA - Günlük Asistan */
-.assistant-welcome-panel { display:flex; align-items:center; justify-content:space-between; gap:24px; margin:0 0 18px; padding:28px 30px; border:1px solid #e3e8df; border-radius:20px; background:#e8eee5; }
+.assistant-welcome-panel { display:flex; align-items:center; justify-content:space-between; gap:24px; margin:0 0 18px; padding:28px 30px; border:1px solid #e3e8df; border-radius:20px; background:#E9E2D3; }
 .assistant-welcome-copy { min-width:0; }
 .assistant-welcome-panel h2 { max-width:560px; margin:12px 0 8px; color:var(--forest); font:500 clamp(23px,3vw,31px) "Playfair Display",serif; }
 .assistant-welcome-panel p { max-width:560px; color:#718074; font-size:12px; line-height:1.7; }
-.assistant-welcome-mark { display:grid; place-items:center; flex:0 0 130px; width:130px; height:130px; border-radius:48% 52% 62% 38% / 43% 42% 58% 57%; background:#d2dfce; color:var(--forest); font:500 30px "Playfair Display",serif; transform:rotate(-5deg); }
+.assistant-welcome-mark { display:grid; place-items:center; flex:0 0 130px; width:130px; height:130px; border-radius:48% 52% 62% 38% / 43% 42% 58% 57%; background:#C5C6A8; color:var(--forest); font:500 30px "Playfair Display",serif; transform:rotate(-5deg); }
 .assistant-voice-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:17px; }
-.assistant-stop-button { min-height:44px; padding:11px 16px; border:1px solid #cbd6c8; border-radius:10px; background:#fffefa; color:var(--forest); font-size:12px; font-weight:700; }
+.assistant-stop-button { min-height:44px; padding:11px 16px; border:1px solid #cbd6c8; border-radius:10px; background:#FFFFFF; color:var(--forest); font-size:12px; font-weight:700; }
 .assistant-stop-button:disabled, .assistant-voice-actions .primary-button:disabled { opacity:.55; cursor:not-allowed; }
 .assistant-voice-status { min-height:18px; margin:10px 0 0 !important; font-size:11px !important; }
 .assistant-tips-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin:18px 0; }
 .assistant-tip-card { padding:19px; border:1px solid var(--line); border-radius:16px; background:var(--white); }
-.assistant-tip-icon { display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:#e8eee5; color:var(--forest); font-size:19px; }
+.assistant-tip-icon { display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:#E9E2D3; color:var(--forest); font-size:19px; }
 .assistant-tip-card h3 { margin:13px 0 6px; color:var(--forest); font:500 18px "Playfair Display",serif; }
 .assistant-tip-card p, .assistant-reminder-note { margin:0; color:var(--muted); font-size:11px; line-height:1.7; }
 .assistant-reminders-panel { margin-top:18px; }
 .assistant-reminder-note { margin:-8px 0 12px; }
-body.large-text .assistant-welcome-panel p, body.large-text .assistant-voice-status, body.large-text .assistant-stop-button, body.large-text .assistant-tip-card p, body.large-text .assistant-reminder-note { font-size:1.1em !important; }
 .high-contrast .assistant-welcome-panel, .high-contrast .assistant-tip-card { border:2px solid var(--forest); }
 @media(max-width:700px) { .assistant-welcome-panel { align-items:flex-start; padding:22px; } .assistant-welcome-mark { flex-basis:82px; width:82px; height:82px; font-size:21px; } .assistant-tips-grid { grid-template-columns:1fr; } }
 @media(max-width:480px) { .assistant-welcome-mark { display:none; } .assistant-voice-actions { align-items:stretch; flex-direction:column; } .assistant-voice-actions button { width:100%; } }
@@ -1094,7 +1045,7 @@ body.large-text .assistant-welcome-panel p, body.large-text .assistant-voice-sta
   padding: 18px 22px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #e8eee5;
+  background: #E9E2D3;
 }
 .device-summary-strip > div {
   display: flex;
@@ -1133,12 +1084,12 @@ body.large-text .assistant-welcome-panel p, body.large-text .assistant-voice-sta
   color: var(--muted);
 }
 .device-status-demo {
-  background: #e8eee5;
-  color: #4e7055;
+  background: #E9E2D3;
+  color: #596B4C;
 }
 .device-status-pending {
-  background: #f0ede4;
-  color: #89764d;
+  background: #F3EDE2;
+  color: #766B4D;
 }
 @media (max-width: 600px) {
   .device-summary-strip {
@@ -1156,10 +1107,6 @@ body.large-text .assistant-welcome-panel p, body.large-text .assistant-voice-sta
 body.large-text .device-summary-number,
 body.large-text .device-summary-label,
 body.large-text .device-summary-strip p,
-body.large-text .device-info-detailed small {
-  font-size: 1.10em !important;
-}
-
 /* YUVA - Yardım iste penceresi */
 .yuva-help-modal .eyebrow {
   display: block;
@@ -1175,7 +1122,7 @@ body.large-text .device-info-detailed small {
   box-sizing: border-box;
   border: 1px solid #d9ded5;
   border-radius: 12px;
-  background: #fffefa;
+  background: #FFFFFF;
   color: #263b30;
   padding: 13px 14px;
   font: inherit;
@@ -1271,7 +1218,7 @@ body.large-text .device-info-detailed small {
   border: 1px solid rgba(70, 82, 65, .2);
   border-radius: 10px;
   padding: 10px 12px;
-  background: #fffefa;
+  background: #FFFFFF;
   color: inherit;
   font: inherit;
   font-weight: 400;
@@ -1674,13 +1621,13 @@ body.large-text .device-info-detailed small {
     padding: 10px 13px;
     border: 1px solid var(--line);
     border-radius: 11px;
-    background: #fffefa;
+    background: #FFFFFF;
     font-size: 13px;
     white-space: normal;
   }
 
   .sidebar.mobile-menu-open .nav-item.active {
-    background: #e8eee5;
+    background: #E9E2D3;
     border-color: #d9e2d5;
   }
 
@@ -1897,7 +1844,7 @@ body.large-text .device-info-detailed small {
 .safety-sensor-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .safety-sensor-card {
   display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center;
-  gap: 9px 12px; padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: #fffefa;
+  gap: 9px 12px; padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: #FFFFFF;
 }
 .safety-sensor-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #edf1eb; color: var(--forest); font-size: 21px; }
 .safety-sensor-card > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -1955,7 +1902,7 @@ body.large-text .device-info-detailed small {
 
 /* YUVA - Yakın Takip geliştirmeleri */
 .family-profile-panel { display:flex; align-items:center; gap:17px; margin-top:18px; padding:20px 22px; }
-.family-avatar { display:grid; place-items:center; flex:0 0 54px; width:54px; height:54px; border-radius:18px; background:#e8eee5; color:var(--forest); font:500 20px "Playfair Display",serif; }
+.family-avatar { display:grid; place-items:center; flex:0 0 54px; width:54px; height:54px; border-radius:18px; background:#E9E2D3; color:var(--forest); font:500 20px "Playfair Display",serif; }
 .family-profile-copy { min-width:0; flex:1; }
 .family-profile-copy h2 { margin:5px 0 4px; color:var(--forest); font:500 21px "Playfair Display",serif; }
 .family-profile-copy p { margin:0; color:var(--muted); font-size:10px; }
@@ -1964,7 +1911,7 @@ body.large-text .device-info-detailed small {
 .family-profile-meta span { color:var(--muted); font-size:8px; letter-spacing:.12em; }
 .family-profile-meta strong { color:var(--forest); font:500 19px "Playfair Display",serif; }
 .family-profile-meta small { color:var(--muted); font-size:10px; }
-.secondary-button { min-height:38px; padding:9px 13px; border:1px solid #dce3d8; border-radius:9px; background:#fffefa; color:var(--forest); font-size:10px; font-weight:600; cursor:pointer; }
+.secondary-button { min-height:38px; padding:9px 13px; border:1px solid #dce3d8; border-radius:9px; background:#FFFFFF; color:var(--forest); font-size:10px; font-weight:600; cursor:pointer; }
 .secondary-button:hover { background:#edf1e9; }
 .family-daily-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(230px,1fr); gap:16px; margin-top:18px; }
 .family-daily-summary,.family-contact-panel { min-width:0; }
@@ -1985,13 +1932,12 @@ body.large-text .device-info-detailed small {
 .family-timeline { display:flex; flex-direction:column; }
 .family-timeline-item { display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid var(--line); }
 .family-timeline-item:first-child { border-top:0; }
-.family-timeline-marker { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border-radius:11px; background:#e8eee5; color:var(--forest); font-size:15px; }
+.family-timeline-marker { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border-radius:11px; background:#E9E2D3; color:var(--forest); font-size:15px; }
 .family-timeline-marker.is-warning { background:#f7e9df; color:#9a684c; }
 .family-timeline-item > div { flex:1; min-width:0; }
 .family-timeline-item strong { color:var(--text); font-size:11px; }
 .family-timeline-item p { margin:4px 0 0; color:var(--muted); font-size:9px; line-height:1.5; }
 .family-timeline-item time { color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
-body.large-text .family-profile-copy p, body.large-text .family-profile-meta small, body.large-text .family-summary-stats span, body.large-text .family-summary-note, body.large-text .family-contact-panel p, body.large-text .family-contact-panel > small, body.large-text .family-alert-disclaimer, body.large-text .family-timeline-item p { font-size:1.1em !important; }
 .high-contrast .family-profile-panel, .high-contrast .family-daily-summary, .high-contrast .family-contact-panel, .high-contrast .family-activity-panel { border:2px solid var(--forest); }
 @media(max-width:760px) {
   .family-profile-panel { flex-wrap:wrap; align-items:flex-start; }
@@ -2022,7 +1968,7 @@ body.large-text .family-profile-copy p, body.large-text .family-profile-meta sma
 /* Natural-language assistant readiness */
 .yuva-chat-form button:disabled { opacity:.6; cursor:wait; }
 .yuva-chat-panel .yuva-chat-heading p { max-width:760px; }
-.yuva-chat-messages:focus-visible { outline:2px solid #638b69; outline-offset:3px; }
+.yuva-chat-messages:focus-visible { outline:2px solid #8B9871; outline-offset:3px; }
 .yuva-chat-message p { overflow-wrap:anywhere; }
 .yuva-chat-tools button { min-height:40px; }
 
@@ -2036,8 +1982,8 @@ body.large-text .family-profile-copy p, body.large-text .family-profile-meta sma
 
 /* Sürekli sesli sohbet ve erişilebilir ses düğmesi */
 .yuva-mic-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0 14px; min-width:150px; }
-.yuva-mic-button.is-listening { background:#294638; border-color:#294638; color:#fffefa; }
-.yuva-mic-button:focus-visible { outline:3px solid #91a98e; outline-offset:3px; }
+.yuva-mic-button.is-listening { background:#465642; border-color:#465642; color:#FFFFFF; }
+.yuva-mic-button:focus-visible { outline:3px solid #8B9871; outline-offset:3px; }
 
 /* Mobil: sesli sohbet düğmesini tek satırda ve tam genişlikte göster */
 @media (max-width: 600px) {
@@ -2072,5 +2018,410 @@ body.large-text .family-profile-copy p, body.large-text .family-profile-meta sma
     white-space: nowrap;
     overflow-wrap: normal;
     word-break: keep-all;
+  }
+}
+
+
+/* YUVA erişilebilirlik: tüm arayüzü tek ölçekle büyüt. */
+body.large-text #app {
+  zoom: 1.12;
+}
+@supports not (zoom: 1.12) {
+  body.large-text #app {
+    font-size: 112%;
+  }
+}
+
+
+/* YUVA - Tüm menülerde geniş ve dengeli masaüstü içerik alanı. */
+@media (min-width: 1100px) {
+  .main-area {
+    min-width: 0;
+  }
+
+  .page-content {
+    width: min(100%, 1560px);
+    max-width: 1560px;
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding: 42px clamp(34px, 4vw, 68px);
+  }
+}
+
+/* Orta boy masaüstü ve küçük dizüstülerde de alanı verimli kullan. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .page-content {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    padding-inline: clamp(24px, 3.5vw, 42px);
+  }
+}
+
+/* Telefon ve tablet düzenleri mevcut mobil kurallarıyla korunur. */
+
+
+/* YUVA Warm Botanical - final shared palette */
+:root {
+  --cream: #FAF5EC;
+  --white: #FFFFFF;
+  --forest: #465642;
+  --sage: #E9E2D3;
+  --sage-dark: #8B9871;
+  --beige: #C5C6A8;
+  --text: #303A31;
+  --muted: #85877D;
+  --line: #D8D6C9;
+  --warm-olive: #766B4D;
+}
+
+/* Keep the selected palette consistent across all views and controls. */
+body {
+  background-color: var(--cream);
+  color: var(--text);
+}
+
+
+/* =========================================================
+   YUVA Warm Botanical — soft modern interface refresh
+   Applied consistently to Bireysel Takip and Yakın Takip.
+   ========================================================= */
+:root {
+  --cream: #FAF5EC;
+  --white: #FFFEFB;
+  --forest: #465642;
+  --sage: #E9E2D3;
+  --sage-dark: #8B9871;
+  --beige: #C5C6A8;
+  --text: #303A31;
+  --muted: #77796F;
+  --line: #E2DED3;
+  --radius: 22px;
+  --yuva-shadow: 0 12px 34px rgba(57, 68, 49, .065);
+  --yuva-shadow-hover: 0 16px 38px rgba(57, 68, 49, .10);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(197,198,168,.12), transparent 34%),
+    var(--cream);
+  color: var(--text);
+}
+
+/* Sidebar: calm, clear, and less visually rigid. */
+.sidebar {
+  background: rgba(255, 254, 251, .96);
+  border-right: 1px solid rgba(216,214,201,.72);
+  padding-inline: 20px;
+}
+
+.brand-symbol {
+  border-radius: 15px;
+  background: linear-gradient(145deg, #8B9871, #465642);
+  box-shadow: 0 5px 14px rgba(70,86,66,.14);
+}
+
+.role-switch select {
+  background: #F5F2E9;
+  border-color: #E3DFD3;
+  border-radius: 14px;
+  min-height: 48px;
+}
+
+.nav-item {
+  border-radius: 15px;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.nav-item:hover {
+  background: #F2F2E8;
+  color: var(--forest);
+}
+
+.nav-item.active,
+.nav-item[aria-current="page"] {
+  background: linear-gradient(100deg, #E4EBDD, #EEF0E5);
+  color: #344A36;
+  font-weight: 700;
+}
+
+/* Top bar and page rhythm. */
+.topbar {
+  background: rgba(255,254,251,.88);
+  border-bottom: 1px solid rgba(216,214,201,.68);
+  backdrop-filter: blur(14px);
+}
+
+.topbar-title {
+  color: var(--text);
+}
+
+.page-content {
+  padding-top: clamp(30px, 3.2vw, 48px);
+  padding-bottom: 52px;
+}
+
+.page-intro {
+  margin-bottom: 26px;
+}
+
+.page-intro h1,
+.page-intro h2,
+.panel-heading h2 {
+  color: #344A36;
+  letter-spacing: -.025em;
+}
+
+/* All cards and panels share a softer surface treatment. */
+.panel,
+.metric-card,
+.feature-card,
+.assistant-card,
+.settings-panel,
+.settings-section,
+.help-panel,
+.sensor-panel,
+.recent-events-panel,
+.family-activity-panel,
+.family-alert-panel,
+.family-contact-panel,
+.family-profile-panel,
+.family-events-panel,
+.safety-check-panel,
+.safety-help-panel,
+.yuva-chat-panel {
+  background: rgba(255,254,251,.94);
+  border: 1px solid rgba(216,214,201,.76);
+  border-radius: 22px;
+  box-shadow: var(--yuva-shadow);
+}
+
+.panel,
+.settings-panel,
+.settings-section,
+.help-panel,
+.sensor-panel,
+.recent-events-panel,
+.family-activity-panel,
+.family-alert-panel,
+.family-contact-panel,
+.family-profile-panel,
+.family-events-panel,
+.safety-check-panel,
+.safety-help-panel {
+  padding: clamp(20px, 2vw, 30px);
+}
+
+.metric-card,
+.feature-card,
+.assistant-card {
+  border-radius: 20px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.metric-card:hover,
+.feature-card:hover,
+.assistant-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--yuva-shadow-hover);
+}
+
+/* Buttons: softer shapes while retaining strong contrast for primary actions. */
+.primary-button,
+.yuva-button-primary,
+.yuva-call-button {
+  background: #465642;
+  color: #FFFFFF;
+  border: 1px solid #465642;
+  border-radius: 14px;
+  box-shadow: 0 5px 12px rgba(70,86,66,.12);
+}
+
+.primary-button:hover,
+.yuva-button-primary:hover,
+.yuva-call-button:hover {
+  background: #394A38;
+  box-shadow: 0 8px 18px rgba(70,86,66,.16);
+}
+
+.secondary-button,
+.yuva-button-secondary,
+.text-button {
+  border-radius: 14px;
+}
+
+.secondary-button,
+.yuva-button-secondary {
+  background: #EEF0E6;
+  color: #465642;
+  border: 1px solid #DDE2D4;
+}
+
+/* Forms: generous touch targets and visible focus. */
+input,
+select,
+textarea {
+  border-color: #DEDCCF;
+  border-radius: 13px;
+  background: #FFFEFB;
+  color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #8B9871;
+  box-shadow: 0 0 0 3px rgba(139,152,113,.16);
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #71835F;
+  outline-offset: 3px;
+}
+
+/* Statuses remain distinct; do not rely on color alone. */
+.status-pill,
+.status-dot,
+.alert-neutral,
+.alert-warning,
+.yuva-inline-notice {
+  border-radius: 999px;
+}
+
+/* Chat area follows the reference layout, but with softer surfaces. */
+.yuva-chat-panel {
+  background: #FFFEFB;
+  border: 1px solid #E3DFD5;
+  border-radius: 24px;
+  box-shadow: var(--yuva-shadow);
+  padding: clamp(22px, 2.4vw, 34px);
+}
+
+.yuva-chat-mark,
+.assistant-welcome-mark,
+.card-icon,
+.device-icon,
+.event-icon,
+.settings-section-icon {
+  background: #E9EDE2;
+  color: #465642;
+}
+
+.yuva-chat-quick-actions {
+  gap: 10px;
+}
+
+.yuva-quick-action {
+  background: #F0F2E9;
+  border: 1px solid #E0E4D8;
+  color: #465642;
+  border-radius: 999px;
+  padding: 11px 17px;
+}
+
+.yuva-quick-action:hover,
+.yuva-quick-action:focus-visible {
+  background: #E4EBDD;
+}
+
+.yuva-chat-messages {
+  background: #FCFBF7;
+  border-color: #E3DFD5;
+  border-radius: 19px;
+  padding: 18px;
+}
+
+.yuva-chat-message.assistant {
+  background: #F0F1EB;
+  border-radius: 16px 16px 16px 5px;
+}
+
+.yuva-chat-message.user {
+  background: #E5EBDD;
+  border-radius: 16px 16px 5px 16px;
+}
+
+.yuva-chat-form input {
+  min-height: 52px;
+  border-radius: 15px;
+}
+
+.yuva-mic-button {
+  min-height: 50px;
+  border-radius: 15px;
+  background: #F0F2E9;
+}
+
+/* Yakın Takip dashboard gets the same card rhythm and visual language. */
+.family-metrics,
+.family-daily-grid,
+.overview-grid,
+.content-grid,
+.sensor-grid,
+.safety-sensor-grid,
+.family-summary-stats {
+  gap: 16px;
+}
+
+.family-status-strip,
+.family-summary-note,
+.device-list-hint,
+.events-note,
+.settings-footnote {
+  background: #F2F1E8;
+  border-color: #E3DFD5;
+  border-radius: 14px;
+}
+
+/* Responsive spacing: preserve comfortable touch targets on phones. */
+@media (max-width: 760px) {
+  .page-content {
+    padding: 22px 16px 36px;
+  }
+
+  .panel,
+  .settings-panel,
+  .settings-section,
+  .help-panel,
+  .sensor-panel,
+  .recent-events-panel,
+  .family-activity-panel,
+  .family-alert-panel,
+  .family-contact-panel,
+  .family-profile-panel,
+  .family-events-panel,
+  .safety-check-panel,
+  .safety-help-panel,
+  .yuva-chat-panel {
+    border-radius: 18px;
+    padding: 18px;
+  }
+
+  .yuva-chat-quick-actions {
+    gap: 8px;
+  }
+
+  .yuva-quick-action {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-item,
+  .metric-card,
+  .feature-card,
+  .assistant-card {
+    transition: none;
+  }
+
+  .metric-card:hover,
+  .feature-card:hover,
+  .assistant-card:hover {
+    transform: none;
   }
 }

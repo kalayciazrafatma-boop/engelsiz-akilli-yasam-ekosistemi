@@ -26,6 +26,13 @@ function savePreference(key: string, value: boolean): void {
 
 let largeTextEnabled = readSavedPreference("yuva-large-text");
 let highContrastEnabled = readSavedPreference("yuva-high-contrast");
+let yuvaFontScale = (() => {
+  try {
+    const value = Number(localStorage.getItem("yuva-font-scale") || "1");
+    return Number.isFinite(value) ? Math.min(1.2, Math.max(0.9, value)) : 1;
+  } catch { return 1; }
+})();
+
 
 type YuvaSettings = {
   profileName: string;
@@ -129,8 +136,8 @@ const englishText: Record<string, string> = {
   "Ayarlar kaydedilemedi. Tarayıcı depolama alanını kontrol edin.": "Settings could not be saved. Please check your browser storage.",
   "Hatırlatmalar bu tarayıcıda kaydedilemedi. Depolama alanı kapalı olabilir.": "Reminders could not be saved in this browser. Storage may be disabled.",
   "Güvenlik Merkezi": "Safety Center", "Ev güvenliğini tek bir yerden inceleyin.": "Review home safety in one place.", "SENSÖR DURUMLARI": "SENSOR STATUS", "Örnek durum": "Sample status", "Duman ve gaz sensörü": "Smoke and Gas Sensor", "Hazır değil": "Not Ready", "Örnek veri · canlı bağlantı yok": "Sample data · no live connection", "Yardım isteği oluştur": "Create a Help Request", "Yardım talebiniz gerçek bir kişiye iletilmez.": "Your help request will not be sent to a real person.", "Güvenlik kontrol listesi": "Safety Checklist", "Giriş alanı": "Entry Area", "Geçiş yolları": "Walkways", "Aydınlatma": "Lighting", "Bu kontrol listesi bilgilendirme amaçlıdır; sensör veya acil durum doğrulaması yapmaz.": "This checklist is for information only; it does not verify sensors or emergencies.",
-  "Görünümünüz": "YOUR VIEW", "GÖRÜNÜMÜNÜZ": "YOUR VIEW", "MENÜ": "MENU", "Yaşam Alanı": "Living Space", "Yakın Takip": "Family View",
-  "AKILLI YAŞAM": "SMART LIVING", "Bağımsız yaşam,<br>güvenli yarınlar.": "Independent living,<br>a safer tomorrow.",  "DEMO MODU": "DEMO MODE",
+  "Görünümünüz": "YOUR VIEW", "GÖRÜNÜMÜNÜZ": "YOUR VIEW", "MENÜ": "MENU", "Bireysel Takip": "Personal View", "Yaşam Alanı": "Living Space", "Yakın Takip": "Family View",
+  "AKILLI YAŞAM": "SMART LIVING", "Her an yanınızda,<br>her zaman güvende.": "By your side every moment,<br>safe at all times.",  "DEMO MODU": "DEMO MODE",
   "YAŞAM ALANINIZ": "YOUR LIVING SPACE", "Güzel bir gün,<br>küçük adımlarla başlar.": "A good day<br>starts with small steps.", "Bugün yaşam alanınızda her şey yolunda mı, birlikte bakalım.": "Let's see if everything is all right in your living space today.",
   "EV GÜVENLİĞİ": "HOME SAFETY", "Yaşam alanı kontrolü": "Living Space Overview", "ÖRNEK VERİ": "SAMPLE DATA", "Aşağıdaki durumlar arayüz prototipini göstermek için hazırlanmıştır. Gerçek sensör bağlantısı henüz yapılmamıştır.": "The statuses below are sample data for this interface prototype. Real sensor connections have not been set up yet.",
   "Hareket takibi": "Motion Monitoring", "Hareket sensörü": "Motion Sensor", "Kapı kontrolü": "Door Monitoring", "Giriş sensörü": "Entry Sensor", "Ortam güvenliği": "Environmental Safety", "Duman / gaz sensörü": "Smoke / Gas Sensor", "Görüntü işleme": "Image Processing", "Kamera destekli algılama": "Camera-assisted Detection", "Örnek": "Sample", "Hazırlanıyor": "Coming Soon", "Tüm cihazları görüntüle →": "View all devices →",
@@ -1195,6 +1202,14 @@ function settingsPage() {
           <p class="settings-footnote">Bu prototip gerçek kullanıcı hesabı veya yetki kontrolü yapmaz. Yakınınız adına işlem yapma yetkisi, hesap bağlantısı ve veri paylaşımı backend aşamasında güvenli biçimde tanımlanmalıdır.</p>
         </section>
         <section class="panel settings-section">
+          <div class="settings-section-heading"><span class="settings-section-icon">◉</span><div><h2>Erişilebilirlik</h2><p>Yakın Takip arayüzünü ihtiyaçlarınıza göre uyarlayın.</p></div></div>
+          <div class="settings-options">
+            <label class="setting-row"><span><strong>Büyük yazı görünümü</strong><small>Tüm ekranı daha rahat okunabilir hâle getirir.</small></span><input type="checkbox" id="large-text" ${largeTextEnabled ? "checked" : ""}></label>
+            <label class="setting-row"><span><strong>Yüksek kontrast</strong><small>Metin ve arka plan arasındaki farkı artırır.</small></span><input type="checkbox" id="high-contrast" ${highContrastEnabled ? "checked" : ""}></label>
+            <label class="setting-row"><span><strong>Hareketleri azalt</strong><small>Arayüz animasyonlarını azaltır.</small></span><input type="checkbox" data-setting="reducedMotion" ${yuvaSettings.reducedMotion ? "checked" : ""}></label>
+          </div>
+        </section>
+        <section class="panel settings-section">
           <div class="settings-section-heading"><span class="settings-section-icon">⌘</span><div><h2>Uygulama tercihleri</h2><p>Görüntüleme biçimini seçin.</p></div></div>
           <div class="settings-fields settings-fields-inline">
             <label class="settings-field" for="settings-language"><span>Dil</span><select id="settings-language"><option value="tr" ${yuvaSettings.language === "tr" ? "selected" : ""}>Türkçe</option><option value="en" ${yuvaSettings.language === "en" ? "selected" : ""}>English</option></select></label>
@@ -1256,6 +1271,8 @@ function render() {
   document.body.classList.toggle("large-text", largeTextEnabled);
   document.body.classList.toggle("high-contrast", highContrastEnabled);
   document.body.classList.toggle("reduced-motion", yuvaSettings.reducedMotion);
+  document.documentElement.style.setProperty("--yuva-font-scale", String(yuvaFontScale));
+
 
   app.innerHTML = translateMarkup(`
     <div class="app-shell">
@@ -1274,7 +1291,7 @@ function render() {
         <div class="role-switch">
           <span class="eyebrow">GÖRÜNÜMÜNÜZ</span>
           <select id="role-select" aria-label="Kullanıcı görünümü">
-            <option value="resident" ${currentRole === "resident" ? "selected" : ""}>Yaşam Alanı</option>
+            <option value="resident" ${currentRole === "resident" ? "selected" : ""}>Bireysel Takip</option>
             <option value="family" ${currentRole === "family" ? "selected" : ""}>Yakın Takip</option>
           </select>
           <p class="role-description">${currentRole === "resident" ? "Kendi yaşam alanınızı yönetin." : "Yakınınızın yaşamını takip edin ve destek olun."}</p>
@@ -1294,7 +1311,7 @@ function render() {
         <div class="sidebar-bottom">
           <div class="sidebar-message">
             <span>♡</span>
-            <p>Bağımsız yaşam,<br>güvenli yarınlar.</p>
+            <p>Her an yanınızda,<br>her zaman güvende.</p>
           </div>
           <span class="sidebar-version">YUVA · PROTOTİP 1.0</span>
         </div>
@@ -1307,7 +1324,6 @@ function render() {
             <div class="topbar-title">${pageTitle()}</div>
           </div>
           <div class="topbar-right">
-            <span class="demo-label">DEMO MODU</span>
             <div class="profile-avatar">${currentRole === "resident" ? "Y" : "A"}</div>
           </div>
         </header>
