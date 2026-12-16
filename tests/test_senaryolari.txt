@@ -1,0 +1,148 @@
+AKILLI YAŞAM EKOSİSTEMİ | TEST SENARYOLARI VE SONUÇLARI
+
+Test kaydı şablonu
+Kimlik / modül:
+Sürüm / ortam:
+Ön koşul ve test verisi:
+Adımlar:
+Beklenen sonuç:
+Gerçek sonuç:
+Durum: Hazır / Geçti / Başarısız / Blokeli
+Kanıt veya log:
+Hata varsa önem derecesi / sorumlu modül:
+
+FE-01 | Frontend | Yeni hatırlatma sayfa yenilendikten sonra görünür
+Sürüm / ortam: elif-frontend, 75bf870, yerel Vite, Chrome 158 (başsız)
+Test tarihi: 16.12.2026
+Ön koşul ve test verisi: YUVA yerelde açık. Test başlığı “QA hatırlatma”, saat 14:30.
+1. Hatırlatıcı sayfasını aç ve yeni bir hatırlatma oluştur.
+2. “QA hatırlatma” başlığını ve 14:30 saatini girip kaydet.
+3. Hatırlatmanın listede göründüğünü kontrol et.
+4. Sayfayı yenile. Gerekirse hatırlatıcı sayfasını tekrar aç ve kaydı kontrol et.
+Beklenen sonuç: Hatırlatma kaydedilir ve sayfa yenilendikten sonra aynı başlık ve saatle görünür.
+Gerçek sonuç: “QA hatırlatma” kayıttan sonra ve sayfa yenilendikten sonra 14:30 olarak göründü.
+Durum: Geçti
+Kanıt veya log: FE-01 PASS. Başlık ve saat her iki adımda tarayıcıdaki listeden okundu.
+
+FE-02 | Frontend | Kayıtlı yakın bilgisi olmadan yardım penceresini açma
+Sürüm / ortam: elif-frontend, 75bf870, yerel Vite, Chrome 158 (başsız)
+Test tarihi: 16.12.2026
+Ön koşul: YUVA yerelde açık ve tarayıcı profilinde kayıtlı yakın telefonu yok.
+1. Ana sayfada “Yardım iste” düğmesine bas.
+2. Penceredeki uyarıyı ve seçenekleri kontrol et.
+3. “Kapat” düğmesine bas.
+Beklenen sonuç: Yakın bilgisi eksik uyarısı görünür, arama bağlantısı bulunmaz ve “Kapat” pencereyi kapatır.
+Gerçek sonuç: “Henüz aranacak bir yakın bilgisi eklenmemiş.” mesajı göründü. Arama bağlantısı yoktu. Pencere kapandı.
+Durum: Geçti
+Kanıt veya log: FE-02 PASS. Uyarı, arama bağlantısı ve pencerenin kapanması tarayıcıda kontrol edildi.
+
+FE-03 | Frontend | Büyük yazı ayarının uygulanması ve kalıcılığı
+Sürüm / ortam: elif-frontend, 75bf870, yerel Vite, Chrome 158 (başsız)
+Ön koşul: yeni tarayıcı profili, büyük yazı kapalı.
+1. Ana sayfadaki yardım kartının açıklama metninin yazı boyutunu kaydet.
+2. Ayarlar sayfasında “Büyük yazı görünümü” seçeneğini aç ve ayarları kaydet.
+3. Ana sayfaya dön, yazı boyutunu kontrol et ve sayfayı yenile.
+4. Yenilemeden sonra yazı boyutunu ve ayar kutusunu tekrar kontrol et.
+Beklenen sonuç: Yazı büyür. Yenileme sonrası yazı boyutu korunur ve ayar kutusu işaretli kalır.
+Gerçek sonuç: Açıklama metni 12 px'ten 17,6 px'e çıktı. Yenilemeden sonra 17,6 px ve ayar işaretliydi.
+Durum: Geçti
+Kanıt veya log: FE-03 PASS. Hesaplanan CSS yazı boyutu 12 px → 17,6 px → 17,6 px.
+
+FE-04 | Frontend | Yüksek kontrast ayarının uygulanması ve kalıcılığı
+Sürüm / ortam: elif-frontend, 75bf870, yerel Vite, Chrome 158 (başsız)
+Ön koşul: yeni tarayıcı profili, yüksek kontrast kapalı.
+1. Ana sayfadaki yardım kartının üst kenarlık kalınlığını kaydet.
+2. Ayarlar sayfasında “Yüksek kontrast” seçeneğini aç ve ayarları kaydet.
+3. Ana sayfaya dön, yardım kartının kenarlığını kontrol et ve sayfayı yenile.
+4. Yenilemeden sonra kenarlığı ve ayar kutusunu tekrar kontrol et.
+Beklenen sonuç: Yardım kartının kenarlığı kalınlaşır. Yenileme sonrası kenarlık ve seçili ayar korunur.
+Gerçek sonuç: Üst kenarlık 1 px'ten 2 px'e çıktı. Yenilemeden sonra 2 px ve ayar işaretliydi.
+Durum: Geçti
+Kanıt veya log: FE-04 PASS. Hesaplanan CSS kenarlık kalınlığı 1 px → 2 px → 2 px.
+
+FE-05 | Frontend | Hatırlatma başlığının zorunlu olması
+Sürüm / ortam: elif-frontend, 75bf870, yerel Vite, Chrome 158 (başsız)
+Ön koşul: YUVA açık, hatırlatma listesi görüntüleniyor.
+1. Yeni hatırlatma formunu aç. Başlığı boş bırak ve saati 14:30 olarak ayarla.
+2. “Kaydet” düğmesine bas. Formun açık kaldığını ve listenin değişmediğini kontrol et.
+3. Aynı forma “QA valid title” başlığını gir ve “Kaydet” düğmesine tekrar bas.
+Beklenen sonuç: Boş başlıkta tarayıcı başlık alanına odaklanır ve kayıt eklenmez. Başlık girilince 14:30 hatırlatması listede görünür.
+Gerçek sonuç: Boş başlıkta form açık kaldı, odak başlığa geçti ve listedeki 3 kayıt korundu. Başlık girilince form kapandı ve saat 14:30 olan yeni hatırlatma göründü.
+Durum: Geçti
+Kanıt veya log: FE-05 PASS. Tarayıcı başlık alanını eksik olarak işaretledi ve düzeltilen formu kabul etti.
+
+DİLARA | İZLEME PANELİ
+Sürüm / ortam: dilaraozocak/akilli-yasam-izleme-paneli, ac90e70.
+Test ortamı: Chrome 158 (başsız), yerel index.html, simülasyon yedek modu.
+Tarayıcının HTTP ve HTTPS istekleri engellendi. Panel kendi örnek verilerini kullandı.
+
+MP-01 | Önem seviyesine göre filtreleme
+1. Paneli aç ve olay listesini kontrol et.
+2. Önem filtresinden “Yüksek (High)” seç.
+Beklenen sonuç: Listede yalnızca yüksek önem seviyesindeki olaylar görünür.
+Gerçek sonuç: Dört örnek olaydan ikisi kaldı. İkisi de “Yüksek” olarak gösterildi.
+Durum / kanıt: Geçti. MP-01 PASS, tarayıcıdaki satır sayısı 4 → 2.
+
+MP-02 | Örnek olayın JSON detayını açma
+1. Yüksek önem filtresi açıkken gaz/duman olayının “Detay” düğmesine bas.
+2. Açılan pencerede olay türünü, kaynağı, önem seviyesini ve test işaretini kontrol et.
+Beklenen sonuç: JSON penceresinde smoke_detected, mq2, high ve test_mode: true görülür.
+Gerçek sonuç: Pencere açıldı ve dört değer de beklenenle eşleşti.
+Durum / kanıt: Geçti. MP-02 PASS, değerler detay penceresinden okundu.
+Şema notu: İncelenen olayda ortak örnekteki confidence alanı yok. Sensör olayları için null olarak gönderilmesi gerekip gerekmediği ekipçe netleştirilecek.
+
+MP-03 | Veri yok görünümü
+1. “Veri Yok Test” düğmesine bas.
+2. Listeyi ve yeni/bekleyen olay sayacını kontrol et, sonra düğmeye tekrar bas.
+Beklenen sonuç: Boş liste mesajı görünür, sayaç sıfır olur ve örnek olaylar geri yüklenir.
+Gerçek sonuç: Boş liste mesajı ve sıfır sayaç görüldü. Düğmeye tekrar basınca filtrelenmiş iki olay geri geldi.
+Durum / kanıt: Geçti. MP-03 PASS, mesaj, sayaç ve geri dönen satırlar kontrol edildi.
+
+MP-04 | Simüle API bağlantı hatası
+1. “API Hatası Test” düğmesine bas ve uyarıyı kontrol et.
+2. Düğmeye tekrar bas ve olay listesini kontrol et.
+Beklenen sonuç: API bağlantı uyarısı görünür ve liste temizlenir. Hata simülasyonu kapatılınca uyarı kalkar ve olaylar görünür.
+Gerçek sonuç: Uyarı gösterildi ve liste temizlendi. Simülasyon kapatılınca uyarı kalktı ve iki olay geri geldi.
+Durum / kanıt: Geçti. MP-04 PASS, uyarı ve liste tarayıcıda kontrol edildi.
+
+MP-05 | Simüle olayı çözüldü olarak işaretleme
+1. Durum filtresinden “Yeni (New)” seç. Bekleyen olay sayısını not et.
+2. evt-1002 olayında “Çözüldü Yap” düğmesine bas.
+3. “Çözüldü (Resolved)” filtresine geç ve aynı olayın JSON detayını aç.
+Beklenen sonuç: Olay “Yeni” listesinden çıkar, bekleyen sayaç bir azalır ve detayda status: resolved görünür.
+Gerçek sonuç: Olay “Yeni” listesinden çıktı. Bekleyen sayaç 2’den 1’e indi. Aynı olayın JSON detayında status: resolved göründü.
+Durum / kanıt: Geçti. MP-05 PASS, evt-1002 ve sayaç tarayıcıda kontrol edildi.
+
+MP-06 | Çevrimdışı cihazı gösterme
+1. Paneli örnek verilerle aç ve sensör/cihaz listesindeki ESP32-CAM satırına bak.
+2. Çevrimdışı durumu aktif durumdaki bir örnek cihazla karşılaştır.
+Beklenen sonuç: ESP32-CAM çevrimdışı olarak işaretlenir ve donanımın beklendiğini belirten açıklama görünür. Aktif cihaz farklı etiketlenir.
+Gerçek sonuç: ESP32-CAM satırında “ÇEVRİMDIŞI” ve “Donanım bekleniyor (Simüle)” göründü. Başka bir örnek cihazda “AKTİF” etiketi vardı.
+Durum / kanıt: Geçti. MP-06 PASS, her iki etiket tarayıcıda kontrol edildi.
+
+MP-07 | Yükleniyor durumunun gösterilmesi ve kapanması
+1. Tüm olaylar görünürken “Yükleniyor Test” düğmesine bas.
+2. Uyarı metnini kontrol et ve işlem tamamlanana kadar bekle.
+Beklenen sonuç: Yükleniyor mesajı görünür, kendiliğinden kapanır ve dört örnek olay listelenir.
+Gerçek sonuç: Yükleniyor mesajı göründü ve kendiliğinden kapandı. Dört olay listede göründü.
+Durum / kanıt: Geçti. MP-07 PASS, uyarının gösterilmesi, kapanması ve satır sayısı tarayıcıda kontrol edildi.
+
+İZLEME PANELİ | TEST API'Sİ İLE DURUM GÜNCELLEME
+Sürüm / ortam: dilaraozocak/akilli-yasam-izleme-paneli, ac90e70, Chrome 158 (başsız).
+Yerel test API'si, GET /api/events üzerinden status: new ve test_mode: true olan tek bir düşme olayı döndürdü. Başarılı durum güncellemesi test API'sinin belleğinde tutuldu.
+
+MP-08 | Başarılı durum güncellemesinin yenilemeden sonra korunması
+1. Panelin test API'sinden yüklediği olayda “Çözüldü Yap”a bas.
+2. API isteğini ve paneldeki durumu kontrol et. Sayfayı yenile.
+Beklenen sonuç: PATCH isteği status: resolved gönderir. API isteği kabul eder ve yeni GET isteğinde aynı durum döner.
+Gerçek sonuç: PATCH 200 döndü. Sayfa yenilenince panel olayı “Çözüldü” olarak gösterdi.
+Durum / kanıt: Geçti. MP-08 PASS, PATCH gövdesi ve yenilemeden sonraki durum doğrulandı.
+
+MP-09 | Durum güncellemesi reddedildiğinde panel davranışı
+1. Test API'sini, olayı yeni durumda tutacak ve PATCH isteğine HTTP 500 döndürecek şekilde ayarla.
+2. Panelde “Çözüldü Yap”a bas. Paneldeki durumu ve uyarıyı kontrol et.
+3. Sayfayı yenile ve API'den gelen durumu karşılaştır.
+Beklenen sonuç: Panel güncellemenin başarısız olduğunu bildirir ve olayı “Yeni” durumunda gösterir.
+Gerçek sonuç: PATCH 500 döndü. Panel uyarı göstermeden olayı “Çözüldü” olarak gösterdi. Yenileyince olay tekrar “Yeni” göründü.
+Durum / kanıt: Başarısız. MP-09 FAIL, HTTP yanıtı ve yenileme öncesi/sonrası durum karşılaştırıldı.
+Hata kaydı: Sorumlu modül izleme paneli. Önerilen önem yüksek. Kullanıcı başarısız bir kayda rağmen olayın çözüldüğünü düşünebilir.

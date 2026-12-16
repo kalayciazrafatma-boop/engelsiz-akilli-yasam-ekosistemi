@@ -1,0 +1,28 @@
+ENGELSİZ VE GÜVENLİ AKILLI YAŞAM EKOSİSTEMİ
+TEST VE SİSTEM DOĞRULAMA RAPORU
+
+Hazırlayan: Feyzanur | QA
+Çalışma dalı: feat/tests
+Rapor tarihi: 16.12.2026
+
+Yapılan çalışmalar
+- Ortak olay örneği için üç Python testi yazıldı. Dokuz ortak alan, düşme olay türü ve test modu doğrulandı.
+- YUVA frontendinde (75bf870) hatırlatma kaydı ve kalıcılığı, zorunlu başlık, yakın bilgisi eksikliği ve iki erişilebilirlik ayarı kontrol edildi.
+- Dilara'nın izleme panelinde (ac90e70) filtreleme, JSON detayı, durum güncelleme, çevrimdışı cihaz, yükleniyor, veri yok ve API hatası durumları kontrol edildi. Başarılı ve başarısız durum güncelleme yanıtları yerel test API'siyle denendi.
+- Senaryolar, beklenen ve gerçek sonuçlar, açık bulgular ve bekleyen işler kayıt altına alındı.
+
+Sonuçlar
+- Ortak olay örneği: 3 geçti.
+- YUVA frontend: 5 geçti.
+- İzleme paneli: 8 geçti, 1 başarısız.
+- Toplam: 17 kontrol, 16 geçti, 1 başarısız.
+
+Açık bulgular ve kapsam
+- MP-09 | İzleme paneli | Önerilen önem: yüksek. API durum güncellemesine HTTP 500 döndürdüğünde panel, hata göstermeden olayı “Çözüldü” olarak gösteriyor. Yenileme sonrası olay tekrar “Yeni” görünüyor. Düzeltme sonrası MP-08 ve MP-09 tekrar çalıştırılacak.
+- Gaz/duman örneğinde confidence alanı yok. Sensör olaylarında alanın null olarak gönderilmesi gerekip gerekmediği ekipçe netleştirilecek.
+- Gerçek backend, SQL ve Telegram entegrasyonu ile AI ve fiziksel sensör senaryolarının çalıştırılması bekliyor.
+
+Kayıtlar ve tekrar çalıştırma
+- test_senaryolari.txt: tarayıcı testlerinin adımları ve ayrıntılı sonuçları.
+- test_takip.txt: tamamlanan işler ve açık maddeler.
+- Proje klasöründen otomatik test komutu: python -m unittest discover -s tests -v
