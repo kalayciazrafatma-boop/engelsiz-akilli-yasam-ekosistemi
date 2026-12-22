@@ -1,0 +1,28 @@
+ENGELSİZ VE GÜVENLİ AKILLI YAŞAM EKOSİSTEMİ
+1. HAFTA TESLİMAT RAPORU: İZLEME PANELİ & DONANIM ENTEGRASYONU
+
+1. KULLANICI VE İZLEME PANELİ (DİLARA)
+- Çalıştırma: Sunucu kurulumu gerektirmez; index.html dosyasını herhangi bir tarayıcıda açmak yeterlidir.
+- Kapsam: Canlı olay akışı, önem seviyesi ve durum filtreleme, ortak JSON olay detayı inceleme, olayı "Çözüldü" olarak işaretleme, ESP32 sensör/cihaz durumu izleme, günlük ilaç hatırlatma takibi ve test hasta yakını bilgileri.
+- Hata ve Durum Yönetimi: Cihaz çevrimdışı, veri yok ve API bağlantı hatası senaryoları arayüzde test edilebilir durumdadır.
+- 2. Hafta Backend Hazırlığı: Kod içindeki USE_MOCK_DATA = false yapıldığında Meryem'in REST API endpoint'lerine (/api/events, /api/devices, /api/medications, /api/contacts) doğrudan bağlanmaya hazırdır.
+
+2. DONANIM VE SENSÖRLER (AZRA + DİLARA)
+- Envanter ve Pinler (ESP32): MQ-2 Gaz/Duman (GPIO 34), HC-SR04 Mesafe (TRIG 32 / ECHO 33), Panik Butonu (GPIO 26), PIR Hareket (GPIO 27), MPU6050 İvmeölçer (I2C SDA 21 / SCL 22), Potansiyometre (GPIO 35), Kırmızı/Sarı/Yeşil LED (17, 16, 4) ve Buzzer (GPIO 19).
+- Örnekleme Sıklığı ve Güç: 500 ms (2 Hz) örnekleme; USB 5V besleme ve ortak GND hattı.
+- Veri Akışı: Sensörler -> ESP32 (JSON Serial Çıktı) -> Python Köprüsü / Backend API -> SQL Veritabanı & İzleme Paneli.
+- Kısıtlar: Tüm veriler kontrollü masaüstü ortamında ve simülasyon (test_mode: true) modunda doğrulanmıştır; MQ-2 ölçümleri kesin yangın teşhisi değil, prototip eşik testidir.
+------------------------------------------------------------
+2. HAFTA FİNAL TESLİM, ENTEGRASYON VE SINIRLILIKLAR RAPORU (G10)
+
+1. KURULUM VE ÇALIŞTIRMA ADIMLARI
+- İzleme Paneli: 'index.html' dosyası herhangi bir tarayıcıda açılır. Backend sunucusu (http://localhost:8000/api) aktif olduğunda verileri otomatik çeker; kapalıysa 'Simülasyon Yedek Modu' ile çalışmayı sürdürür.
+- Donanım Veri Köprüsü: Python 3 yüklü ortamda 'python sensor_bridge.py' komutuyla çalıştırılır. Fiziksel ESP32 bağlıyken USE_SERIAL = True yapılarak COM portu üzerinden canlı JSON verisi okunur; donanım yokluğunda simülasyon senaryolarını gönderir.
+
+2. DOĞRULANAN TEST SENARYOLARI (FEYZA QA İLE ORTAK)
+- Normal Akış: Olay listeleme, önem seviyesine (High/Medium/Low) ve duruma (New/Reviewed/Notified/Resolved) göre filtreleme, olay JSON detay penceresi ve 'Çözüldü Yap' aksiyonu doğrulandı.
+- Hata ve İstisna Senaryoları: 'Yükleniyor', 'Veri Yok', 'API Bağlantı Hatası' ve 'Cihaz Çevrimdışı' ekran durumları arayüzde test edilip doğrulandı.
+
+3. BİLİNEN SINIRLILIKLAR
+- Sistem prototip aşamasındadır; gerçek hasta/yakın kişisel verileri yerine anonim test profilleri kullanılmıştır.
+- Gerçek acil servis çağrısı yapılmaz; bildirimler yalnızca test ortamıyla sınırlandırılmıştır.
