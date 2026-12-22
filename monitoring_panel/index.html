@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engelsiz ve Güvenli Akıllı Yaşam — İzleme Paneli (v2.0)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --high: #dc2626;
+      --high-bg: #fee2e2;
+      --med: #d97706;
+      --med-bg: #fef3c7;
+      --low: #16a34a;
+      --low-bg: #dcfce7;
+      --sim-bg: #ede9fe;
+      --sim-text: #6d28d9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; }
+    header {
+      background: var(--card); padding: 16px 24px; border-radius: 12px;
+      border: 1px solid var(--border); display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .title-group h1 { font-size: 1.25rem; }
+    .title-group p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge-sim { background: var(--sim-bg); color: var(--sim-text); padding: 6px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+    .badge-live { background: var(--low-bg); color: var(--low); padding: 6px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+    button { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+    button:hover { background: #f1f5f9; }
+    button.btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+    button.btn-danger { background: var(--high-bg); color: var(--high); border-color: #fecaca; }
+    .status-banner { display: none; padding: 14px 20px; border-radius: 10px; margin-bottom: 20px; font-weight: 600; font-size: 0.9rem; }
+    .status-banner.error { display: block; background: var(--high-bg); color: var(--high); border: 1px solid #fca5a5; }
+    .status-banner.loading { display: block; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card h3 { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; }
+    .card .big-num { font-size: 1.8rem; font-weight: 700; margin-top: 8px; }
+    .card .sub-text { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .section-header h2 { font-size: 1.05rem; }
+    select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.85rem; background: white; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    .pill { padding: 4px 9px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
+    .sev-high { background: var(--high-bg); color: var(--high); }
+    .sev-medium { background: var(--med-bg); color: var(--med); }
+    .sev-low { background: var(--low-bg); color: var(--low); }
+    .status-tag { padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; background: #e2e8f0; color: #334155; font-weight: 600; }
+    .status-tag.new { background: #dbeafe; color: #1e40af; }
+    .status-tag.resolved { background: #dcfce7; color: #166534; }
+    .side-stack { display: flex; flex-direction: column; gap: 20px; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .list-item:last-child { border-bottom: none; }
+    .dot { height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    .dot.online { background: var(--low); }
+    .dot.offline { background: var(--high); }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); justify-content: center; align-items: center; padding: 20px; }
+    .modal { background: white; padding: 24px; border-radius: 12px; max-width: 480px; width: 100%; }
+    .modal pre { background: #f1f5f9; padding: 12px; border-radius: 8px; font-size: 0.8rem; overflow-x: auto; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <h1>Engelsiz ve Güvenli Akıllı Yaşam — İzleme Paneli</h1>
+      <p>Kullanıcı: <strong>Test Profili #01 (Demo)</strong> • Son Senkronizasyon: <span id="lastUpdate">-</span></p>
+    </div>
+    <div class="controls">
+      <span class="badge-sim" id="connectionBadge">SİMÜLASYON YEDEK MODU</span>
+      <button class="btn-primary" onclick="fetchFromBackend()">API Yenile</button>
+      <button onclick="simulateNewEvent()">+ Test Olayı</button>
+      <button onclick="triggerLoadingState()">Yükleniyor Test</button>
+      <button class="btn-danger" onclick="toggleApiError()">API Hatası Test</button>
+      <button onclick="toggleEmptyData()">Veri Yok Test</button>
+    </div>
+  </header>
+
+  <div id="statusBanner" class="status-banner"></div>
+
+  <section class="summary-grid">
+    <div class="card">
+      <h3>Yeni / Bekleyen Olay</h3>
+      <div class="big-num" id="statNewEvents">0</div>
+      <div class="sub-text">Müdahale bekliyor</div>
+    </div>
+    <div class="card">
+      <h3>Aktif Sensör & Donanım</h3>
+      <div class="big-num" id="statDevices">0 / 0</div>
+      <div class="sub-text">ESP32 Pin Bağlantıları</div>
+    </div>
+    <div class="card">
+      <h3>Bugünkü İlaç Takibi</h3>
+      <div class="big-num" id="statMeds">0 / 0</div>
+      <div class="sub-text">Planlanan günlük dozlar</div>
+    </div>
+    <div class="card">
+      <h3>Kayıtlı Hasta Yakını</h3>
+      <div class="big-num" id="statContacts">0</div>
+      <div class="sub-text">Test Telegram alıcıları</div>
+    </div>
+  </section>
+
+  <section class="main-grid">
+    <div class="card">
+      <div class="section-header">
+        <h2>Son Olaylar ve Sistem Logları</h2>
+        <div style="display:flex; gap:8px;">
+          <select id="severityFilter" onchange="renderEvents()">
+            <option value="all">Tüm Önem Seviyeleri</option>
+            <option value="high">Yüksek (High)</option>
+            <option value="medium">Orta (Medium)</option>
+            <option value="low">Düşük (Low)</option>
+          </select>
+          <select id="statusFilter" onchange="renderEvents()">
+            <option value="all">Tüm Durumlar</option>
+            <option value="new">Yeni (New)</option>
+            <option value="reviewed">İncelendi (Reviewed)</option>
+            <option value="notified">Bildirildi (Notified)</option>
+            <option value="resolved">Çözüldü (Resolved)</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Zaman</th>
+              <th>Olay Türü</th>
+              <th>Kaynak</th>
+              <th>Önem</th>
+              <th>Durum</th>
+              <th>Mod</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="eventsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="side-stack">
+      <div class="card">
+        <div class="section-header"><h2>ESP32 Sensör Durumu</h2></div>
+        <div id="devicesList"></div>
+      </div>
+      <div class="card">
+        <div class="section-header"><h2>İlaç Hatırlatma (Demo)</h2></div>
+        <div id="medsList"></div>
+      </div>
+      <div class="card">
+        <div class="section-header"><h2>Hasta Yakını Bilgileri (Test)</h2></div>
+        <div id="contactsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <h3>Olay Kaydı Detayı (JSON Sözleşmesi)</h3>
+      <pre id="modalJson"></pre>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn-primary" onclick="closeModal()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Meryem sunucuyu başlattığında otomatik olarak bu adresten veri çekmeye çalışır:
+    const API_BASE_URL = "http://localhost:8000/api";
+    let isLiveApi = false;
+    let simulateError = false;
+    let simulateEmpty = false;
+    let isLoading = false;
+
+    let eventsData = [
+      {
+        event_id: "evt-1001",
+        timestamp: "2026-11-22T14:12:05+03:00",
+        event_type: "smoke_detected",
+        event_label: "Gaz / Duman Eşik Aşımı (Prototip)",
+        source: "mq2",
+        measurement: "MQ-2: 2150 (Eşik > 2000)",
+        severity: "high",
+        status: "notified",
+        test_mode: true
+      },
+      {
+        event_id: "evt-1002",
+        timestamp: "2026-11-22T13:45:10+03:00",
+        event_type: "help_cry",
+        event_label: "Panik Butonu Yardım Çağrısı",
+        source: "panic_button",
+        measurement: "GPIO 26: Basıldı (LOW)",
+        severity: "high",
+        status: "new",
+        test_mode: true
+      },
+      {
+        event_id: "evt-1003",
+        timestamp: "2026-11-22T12:20:00+03:00",
+        event_type: "obstacle_detected",
+        event_label: "Yakın Mesafe / Engel Uyarısı",
+        source: "hcsr04",
+        measurement: "Mesafe: 14.2 cm (< 20 cm)",
+        severity: "medium",
+        status: "reviewed",
+        test_mode: true
+      },
+      {
+        event_id: "evt-1004",
+        timestamp: "2026-11-22T10:15:30+03:00",
+        event_type: "intrusion_suspected",
+        event_label: "Ortamda Hareket Algılandı",
+        source: "pir",
+        measurement: "PIR GPIO 27: HIGH",
+        severity: "medium",
+        status: "resolved",
+        test_mode: true
+      }
+    ];
+
+    let devicesData = [
+      { name: "MQ-2 Gaz/Duman (GPIO 34)", status: "online", last_seen: "2 sn önce", error: null },
+      { name: "HC-SR04 Mesafe (GPIO 32/33)", status: "online", last_seen: "2 sn önce", error: null },
+      { name: "Panik Butonu (GPIO 26)", status: "online", last_seen: "2 sn önce", error: null },
+      { name: "PIR Hareket (GPIO 27)", status: "online", last_seen: "2 sn önce", error: null },
+      { name: "MPU6050 İvmeölçer (I2C 21/22)", status: "online", last_seen: "5 sn önce", error: null },
+      { name: "ESP32-CAM Kamera Modülü", status: "offline", last_seen: "Veri yok", error: "Donanım bekleniyor (Simüle)" }
+    ];
+
+    let medicationsData = [
+      { id: 1, name: "Tansiyon İlacı (Test)", time: "09:00", dose: "1 Tablet", taken: true },
+      { id: 2, name: "Vitamin D3 (Test)", time: "13:00", dose: "1 Kapsül", taken: true },
+      { id: 3, name: "Akşam İlacı (Test)", time: "20:00", dose: "1 Tablet", taken: false }
+    ];
+
+    let contactsData = [
+      { name: "Ayşe Yılmaz (Test Yakını)", relation: "Kızı", telegram: "@test_yakin_01 (Test Bot)" },
+      { name: "Mehmet Yılmaz (Test Yakını)", relation: "Oğlu", telegram: "@test_yakin_02 (Test Bot)" }
+    ];
+
+    // 2. Hafta Gerçek Backend API Bağlantı Fonksiyonu
+    async function fetchFromBackend() {
+      isLoading = true;
+      renderAll();
+      try {
+        const res = await fetch(`${API_BASE_URL}/events`, { signal: AbortSignal.timeout(2000) });
+        if (!res.ok) throw new Error("API yanıt vermedi");
+        const apiEvents = await res.json();
+        if (Array.isArray(apiEvents)) {
+          eventsData = apiEvents;
+          isLiveApi = true;
+          simulateError = false;
+        }
+      } catch (err) {
+        // Backend henüz açık değilse ekranı bozmadan simülasyon verisiyle devam eder
+        isLiveApi = false;
+      } finally {
+        isLoading = false;
+        updateConnectionBadge();
+        renderAll();
+      }
+    }
+
+    function updateConnectionBadge() {
+      const badge = document.getElementById("connectionBadge");
+      if (isLiveApi) {
+        badge.className = "badge-live";
+        badge.textContent = "CANLI API BAĞLI (localhost:8000)";
+      } else {
+        badge.className = "badge-sim";
+        badge.textContent = "SİMÜLASYON YEDEK MODU";
+      }
+    }
+
+    function formatTime(iso) {
+      return new Date(iso).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function renderAll() {
+      const banner = document.getElementById("statusBanner");
+      document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString("tr-TR");
+
+      if (isLoading) {
+        banner.className = "status-banner loading";
+        banner.textContent = "Veriler sunucudan yükleniyor, lütfen bekleyin...";
+        return;
+      }
+
+      if (simulateError) {
+        banner.className = "status-banner error";
+        banner.textContent = "API Bağlantı Hatası: Backend sunucusuna (GET /api/events) ulaşılamıyor. Lütfen bağlantıyı kontrol edin.";
+        document.getElementById("eventsTableBody").innerHTML = "";
+        return;
+      }
+
+      banner.className = "status-banner";
+      renderStats(); renderEvents(); renderDevices(); renderMeds(); renderContacts();
+    }
+
+    function renderStats() {
+      const activeList = simulateEmpty ? [] : eventsData;
+      document.getElementById("statNewEvents").textContent = activeList.filter(e => e.status === "new" || e.status === "notified").length;
+      document.getElementById("statDevices").textContent = `${devicesData.filter(d => d.status === "online").length} / ${devicesData.length}`;
+      document.getElementById("statMeds").textContent = `${medicationsData.filter(m => m.taken).length} / ${medicationsData.length}`;
+      document.getElementById("statContacts").textContent = contactsData.length;
+    }
+
+    function renderEvents() {
+      const tbody = document.getElementById("eventsTableBody");
+      tbody.innerHTML = "";
+      if (simulateEmpty) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">Henüz kaydedilmiş olay bulunmuyor (Veri Yok Durumu).</td></tr>`;
+        return;
+      }
+      const sevFilter = document.getElementById("severityFilter").value;
+      const statusFilter = document.getElementById("statusFilter").value;
+      const filtered = eventsData.filter(e => (sevFilter === "all" || e.severity === sevFilter) && (statusFilter === "all" || e.status === statusFilter));
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">Filtreye uygun kayıt yok.</td></tr>`;
+        return;
+      }
+      filtered.forEach(ev => {
+        const sevText = ev.severity === "high" ? "Yüksek" : ev.severity === "medium" ? "Orta" : "Düşük";
+        const statusMap = { new: "Yeni", reviewed: "İncelendi", notified: "Bildirildi", resolved: "Çözüldü" };
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${formatTime(ev.timestamp)}</td>
+          <td><strong>${ev.event_label || ev.event_type}</strong><br><span style="font-size:0.75rem; color:var(--muted);">${ev.measurement || ""}</span></td>
+          <td><code>${ev.source}</code></td>
+          <td><span class="pill sev-${ev.severity}">${sevText}</span></td>
+          <td><span class="status-tag ${ev.status}">${statusMap[ev.status] || ev.status}</span></td>
+          <td><span class="badge-sim" style="padding:2px 7px; font-size:0.7rem;">${ev.test_mode ? "TEST" : "CANLI"}</span></td>
+          <td>
+            <button onclick="showDetail('${ev.event_id}')" style="padding:4px 8px; font-size:0.75rem;">Detay</button>
+            ${ev.status !== "resolved" ? `<button onclick="markResolved('${ev.event_id}')" style="padding:4px 8px; font-size:0.75rem; color:var(--low);">Çözüldü Yap</button>` : ""}
+          </td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderDevices() {
+      document.getElementById("devicesList").innerHTML = devicesData.map(d => `
+        <div class="list-item">
+          <div>
+            <span class="dot ${d.status}"></span><strong>${d.name}</strong>
+            <div style="font-size:0.75rem; color:${d.error ? 'var(--high)' : 'var(--muted)'}; margin-left:16px;">${d.error ? d.error : 'Son veri: ' + d.last_seen}</div>
+          </div>
+          <span style="font-size:0.75rem; font-weight:700; color:${d.status === 'online' ? 'var(--low)' : 'var(--high)'};">${d.status === 'online' ? 'AKTİF' : 'ÇEVRİMDIŞI'}</span>
+        </div>`).join("");
+    }
+
+    function renderMeds() {
+      document.getElementById("medsList").innerHTML = medicationsData.map(m => `
+        <div class="list-item">
+          <div><strong>${m.name}</strong><div style="font-size:0.75rem; color:var(--muted);">Saat: ${m.time} • ${m.dose}</div></div>
+          <button onclick="toggleMed(${m.id})" style="padding:4px 10px; font-size:0.75rem; background:${m.taken ? 'var(--low-bg)' : '#f1f5f9'}; color:${m.taken ? 'var(--low)' : 'var(--text)'};">${m.taken ? '✓ Alındı' : 'Bekliyor'}</button>
+        </div>`).join("");
+    }
+
+    function renderContacts() {
+      document.getElementById("contactsList").innerHTML = contactsData.map(c => `
+        <div class="list-item"><div><strong>${c.name}</strong> (${c.relation})<div style="font-size:0.75rem; color:var(--muted);">Bildirim: ${c.telegram}</div></div></div>`).join("");
+    }
+
+    async function markResolved(id) {
+      const item = eventsData.find(e => e.event_id === id);
+      if (item) {
+        item.status = "resolved";
+        renderAll();
+        if (isLiveApi) {
+          try {
+            await fetch(`${API_BASE_URL}/events/${id}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: "resolved" })
+            });
+          } catch (e) {}
+        }
+      }
+    }
+
+    function toggleMed(id) { const med = medicationsData.find(m => m.id === id); if (med) { med.taken = !med.taken; renderAll(); } }
+    function simulateNewEvent() {
+      simulateError = false; simulateEmpty = false;
+      eventsData.unshift({
+        event_id: "evt-" + Math.floor(1005 + Math.random() * 900),
+        timestamp: new Date().toISOString(),
+        event_type: "fall_detected",
+        event_label: "MPU6050 Düşme Algılandı (Simüle)",
+        source: "mpu6050",
+        measurement: "Ani ivme değişimi (Z-ekseni)",
+        severity: "high",
+        status: "new",
+        test_mode: true
+      });
+      renderAll();
+    }
+    function triggerLoadingState() { isLoading = true; renderAll(); setTimeout(() => { isLoading = false; renderAll(); }, 1500); }
+    function toggleApiError() { simulateError = !simulateError; renderAll(); }
+    function toggleEmptyData() { simulateEmpty = !simulateEmpty; simulateError = false; renderAll(); }
+    function showDetail(id) { const ev = eventsData.find(e => e.event_id === id); if (ev) { document.getElementById("modalJson").textContent = JSON.stringify(ev, null, 2); document.getElementById("detailModal").style.display = "flex"; } }
+    function closeModal() { document.getElementById("detailModal").style.display = "none"; }
+
+    // İlk açılışta API kontrolü yap ve 10 saniyede bir otomatik güncelle
+    fetchFromBackend();
+    setInterval(() => { if (isLiveApi) fetchFromBackend(); }, 10000);
+  </script>
+</body>
+</html>
