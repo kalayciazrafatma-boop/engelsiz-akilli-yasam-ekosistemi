@@ -1,5 +1,8 @@
 .env
+.env.*
+!.env.example
 venv/
+.venv/
 __pycache__/
 *.pyc
 *.pt
@@ -13,3 +16,5 @@ raw_media/
 *.sqlite3
 .vscode/
 .idea/
+node_modules/
+dist/
