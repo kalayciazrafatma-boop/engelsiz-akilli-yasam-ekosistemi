@@ -1,0 +1,33 @@
+ENGELSİZ VE GÜVENLİ AKILLI YAŞAM EKOSİSTEMİ
+TEST VE SİSTEM DOĞRULAMA RAPORU
+
+Hazırlayan: Feyzanur | QA
+Çalışma dalı: feat/tests
+Rapor tarihi: 22.12.2026
+
+Yapılan çalışmalar
+- Ortak olay örneği için üç Python testi yazıldı. Dokuz ortak alan, düşme olay türü ve test modu doğrulandı.
+- YUVA frontendinde (51132ec) önceki beş senaryo tekrar çalıştırıldı. Yakın Takip görünümünde büyük yazı, yüksek kontrast ve hareket azaltma seçeneklerinin kalıcılığı da doğrulandı.
+- Ortak main dalındaki sensör köprüsü (51e3f9c) için üç Python testi yazıldı. Dört simülasyon olayı, JSON POST isteği ve bağlantı hatası davranışı ağ isteği yapılmadan doğrulandı.
+- İzleme panelinde (ac90e70) filtreleme, JSON detayı, durum güncelleme, çevrimdışı cihaz, yükleniyor, veri yok ve API hatası durumları daha önce kontrol edildi. Ortak main dalındaki panel dosyasının içeriği önceki test kopyasıyla aynı. Panel sonuçları önceki çalıştırmadan aktarıldı.
+- Senaryolar, beklenen ve gerçek sonuçlar, açık bulgular ve bekleyen işler kayıt altına alındı.
+
+Sonuçlar
+- Ortak olay örneği: 3 geçti.
+- YUVA frontend: 6 geçti.
+- Sensör köprüsü: 3 geçti.
+- İzleme paneli: 8 geçti, 1 başarısız (önceki çalıştırma).
+- Son durum: 21 farklı senaryo, 20 geçti, 1 başarısız.
+- 22.12.2026 oturumunda yeniden veya ilk kez çalıştırılan 12 kontrolün tamamı geçti. Bu sayıya 6 Python ve 6 frontend kontrolü dahil.
+
+Açık bulgular ve kapsam
+- MP-09 | İzleme paneli | Önerilen önem: yüksek. API durum güncellemesine HTTP 500 döndürdüğünde panel, hata göstermeden olayı “Çözüldü” olarak gösteriyor. Yenileme sonrası olay tekrar “Yeni” görünüyor. Düzeltme sonrası MP-08 ve MP-09 tekrar çalıştırılacak.
+- Paneldeki gaz/duman örneğinde ve köprünün dört simülasyon olayında confidence alanı yok. Sensör olaylarında alanın null olarak gönderilmesi gerekip gerekmediği ekipçe netleştirilecek.
+- Gerçek backend, SQL ve Telegram entegrasyonu ile AI ve fiziksel sensör senaryolarının çalıştırılması bekliyor.
+
+Kayıtlar ve tekrar çalıştırma
+- test_senaryolari.txt: tarayıcı testlerinin adımları ve ayrıntılı sonuçları.
+- test_event_schema.py ve test_sensor_bridge.py: Python standart kütüphanesiyle çalışan otomatik testler.
+- ZIP'teki tests klasörünü ortak reponun main dalındaki proje köküne çıkar. docs/event_schema.json ve hardware_sensors/sensor_bridge.py dosyaları bu kökten erişilebilir olmalı. Ardından proje klasöründe şu komutu çalıştır:
+  python -m unittest discover -s tests -v
+- Tarayıcı senaryolarının adımları test_senaryolari.txt dosyasında. Frontend sürümü elif-frontend dalında.
